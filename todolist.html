@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To Do List</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-stone-100 flex items-center justify-center p-5">
+
+  <div id="card" class="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg">
+
+    <h1 class="text-2xl font-bold text-stone-800">My Tasks</h1>
+    <p class="mt-1 text-sm text-stone-500">
+      Organise your day, one task at a time.
+    </p>
+
+    <!-- Input & Button -->
+    <div class="mt-6 flex gap-2">
+      <input
+        id="input"
+        type="text"
+        placeholder="Enter a new task..."
+        class="min-w-0 flex-1 rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+      >
+      <button
+        id="btn"
+        class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white cursor-pointer">
+        Add
+      </button>
+    </div>
+
+    <!-- Task List -->
+    <div class="mt-6">
+      <h2 class="mb-3 text-sm font-semibold text-stone-600">
+        Your Tasks
+      </h2>
+
+      <div id="list" class="space-y-3">
+        <!-- Add Task List -->
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    let input = document.getElementById("input");
+    let list  = document.getElementById('list');
+    let btn   = document.getElementById("btn");
+    let card  = document.getElementById("card");
+    let pElement = document.createElement("p");
+   
+
+    let todo = [];
+
+    btn.addEventListener("click",() => {
+
+      if (input.value.trim() === ""){
+        pElement.innerText = "Input cannot be a blank";
+        pElement.className = "mt-2 text-center text-md text-red-500 font-semibold"
+        card.insertAdjacentElement("beforeend",pElement);
+
+      }else{
+          let taskElement = document.createElement("p");
+          let delete_btn  = document.createElement("button");
+          let div_element = document.createElement("div");
+          let check_element = document.createElement("input");
+
+          // Task Text
+          taskElement.innerText = input.value;
+          taskElement.className = "flex-1 text-sm"
+
+          // check
+          check_element.type = "checkbox";
+          check_element.className = "h-4 w-4 accent-blue-600 cursor-pointer";
+          check_element.addEventListener("change",() => {
+            taskElement.classList.toggle("line-through");
+          })
+
+          // Delete 
+          delete_btn.innerText = "✕";
+          delete_btn.className = "text-red-400 cursor-pointer hover:text-red-700 hover:font-semibold transition-all duration-2"
+
+          // Div 
+          list.appendChild(div_element);
+          div_element.className = "flex items-center gap-3 rounded-xl border border-stone-200 p-3";
+          div_element.appendChild(check_element);
+          div_element.appendChild(taskElement);
+          div_element.appendChild(delete_btn);
+          
+
+          pElement.remove();
+          input.value = "";
+          
+          // Delete Process
+          delete_btn.addEventListener("click",()=>{
+            taskElement.remove();
+            delete_btn.remove();
+            check_element.remove();
+            div_element.remove();
+          })
+      }
+      
+    })
+  </script>
+</body>
+</html>
